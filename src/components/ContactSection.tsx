@@ -122,7 +122,7 @@ export function ContactSection() {
                   <div>
                     <p className="text-xs font-medium text-[#5B5670]">Phone</p>
                     <a
-                      href="tel:+254119857830"
+                      href={`tel:${PROFILE.phone.replace(/\s/g, '')}`}
                       className="text-sm sm:text-base font-semibold text-[#1E1B2E] hover:text-[#6D28D9] transition-colors tabular-nums"
                     >
                       {PROFILE.phone}
@@ -146,14 +146,24 @@ export function ContactSection() {
                 </div>
 
                 <div className="pt-1 flex flex-wrap items-center gap-6 text-sm text-[#5B5670]">
-                  <div className="inline-flex items-center gap-2">
+                  <a
+                    href={PROFILE.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 hover:text-[#6D28D9] transition-colors"
+                  >
                     <Github className="w-4 h-4 text-[#7C3AED]" aria-hidden="true" />
-                    <span>GitHub: Profile link placeholder</span>
-                  </div>
-                  <div className="inline-flex items-center gap-2">
+                    <span>GitHub</span>
+                  </a>
+                  <a
+                    href={PROFILE.linkedinUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 hover:text-[#6D28D9] transition-colors"
+                  >
                     <Linkedin className="w-4 h-4 text-[#7C3AED]" aria-hidden="true" />
-                    <span>LinkedIn: Profile link placeholder</span>
-                  </div>
+                    <span>LinkedIn</span>
+                  </a>
                 </div>
               </div>
             </div>

@@ -30,12 +30,12 @@ export const PROFILE = {
   phone: '+254 119 857 830',
   whatsappHref:
     'https://wa.me/254702093678?text=Hello%20Grace%2C%20I%20visited%20your%20portfolio%20and%20would%20love%20to%20connect.',
-  githubUrl: '',
-  linkedinUrl: '',
+  githubUrl: 'https://github.com/elchatico',
+  linkedinUrl: 'https://www.linkedin.com/in/grace-o-6b87b2365/',
   portraitImage: '/src/assets/images/grace_portrait_male_1797828611353.jpg',
   workspaceImage: '/src/assets/images/grace_workspace_1797823106746.jpg',
   cvFilename: 'Grace_Owuor_CV.pdf',
-  cvExpectedPath: 'assets/documents/Grace_Owuor_CV.pdf',
+  cvExpectedPath: 'src/assets/documents/Grace_Owuor_CV.pdf',
   philosophy: 'Learn continuously. Build practically. Create meaningful impact.',
   identities: [
     'Clinical Medicine Student',
@@ -150,7 +150,6 @@ export const PROJECTS: ProjectItem[] = [
     result:
       'Currently in development — actively being refined with real photography, project write-ups, and CV integration.',
     technologies: ['HTML', 'CSS', 'JavaScript', 'Visual Studio Code', 'GitHub', 'Netlify'],
-    repoPlaceholder: 'GitHub link coming soon',
   },
 ];
 

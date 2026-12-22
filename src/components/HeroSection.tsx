@@ -85,20 +85,22 @@ export function HeroSection() {
                 <span>WhatsApp</span>
               </a>
               <a
-                href="#contact"
-                title="GitHub profile URL placeholder — update in portfolioData.ts"
+                href={PROFILE.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 hover:text-[#6D28D9] transition-colors whitespace-nowrap"
               >
                 <Github className="w-4 h-4" aria-hidden="true" />
-                <span>GitHub (Soon)</span>
+                <span>GitHub</span>
               </a>
               <a
-                href="#contact"
-                title="LinkedIn profile URL placeholder — update in portfolioData.ts"
+                href={PROFILE.linkedinUrl}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 hover:text-[#6D28D9] transition-colors whitespace-nowrap"
               >
                 <Linkedin className="w-4 h-4" aria-hidden="true" />
-                <span>LinkedIn (Soon)</span>
+                <span>LinkedIn</span>
               </a>
             </div>
           </div>

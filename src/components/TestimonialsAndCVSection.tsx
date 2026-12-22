@@ -1,11 +1,11 @@
-import { useState, type CSSProperties } from 'react';
-import { Download, FileText, Info, Quote } from 'lucide-react';
+import { type CSSProperties } from 'react';
+import { Download, FileText, Quote } from 'lucide-react';
 import { PROFILE, TESTIMONIAL_SLOTS } from '../data/portfolioData';
 import { useReveal } from '../hooks/useReveal';
+import cvUrl from '../assets/documents/Grace_Owuor_CV.pdf';
 
 export function TestimonialsAndCVSection() {
   const { ref, isVisible } = useReveal<HTMLElement>();
-  const [showCvGuide, setShowCvGuide] = useState(false);
 
   return (
     <section
@@ -79,40 +79,19 @@ export function TestimonialsAndCVSection() {
             </div>
 
             <div className="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col items-stretch sm:items-center lg:items-end gap-3">
-              <button
-                type="button"
-                onClick={() => setShowCvGuide((prev) => !prev)}
+              <a
+                href={cvUrl}
+                download={PROFILE.cvFilename}
                 className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full text-sm font-semibold text-white btn-primary cursor-pointer whitespace-nowrap"
               >
                 <Download className="w-4 h-4" aria-hidden="true" />
                 <span>Download CV (PDF)</span>
-              </button>
+              </a>
               <span className="text-xs text-[#5B5670] text-center lg:text-right">
-                Placeholder · {PROFILE.cvFilename} not yet uploaded
+                {PROFILE.cvFilename}
               </span>
             </div>
           </div>
-
-          {showCvGuide && (
-            <div
-              role="status"
-              className="mt-6 pt-6 border-t border-[#DDD6FE] flex items-start gap-3 text-sm text-[#1E1B2E]"
-            >
-              <Info className="w-5 h-5 text-[#7C3AED] shrink-0 mt-0.5" aria-hidden="true" />
-              <div className="space-y-1.5">
-                <p className="font-semibold">
-                  How to activate the real CV download:
-                </p>
-                <p className="text-[#5B5670] leading-relaxed">
-                  Place your finalized PDF at{' '}
-                  <code className="px-1.5 py-0.5 rounded bg-white border border-[#E6E1F7] text-xs text-[#6D28D9]">
-                    assets/documents/{PROFILE.cvFilename}
-                  </code>{' '}
-                  (or in the <code className="px-1.5 py-0.5 rounded bg-white border border-[#E6E1F7] text-xs text-[#6D28D9]">public/assets/documents/</code> folder when using Vite), then point the download link directly to that file so visitors receive your PDF automatically.
-                </p>
-              </div>
-            </div>
-          )}
         </div>
       </div>
     </section>

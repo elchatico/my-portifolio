@@ -60,17 +60,19 @@ export function Footer() {
               <MessageCircle className="w-4 h-4" aria-hidden="true" />
             </a>
             <a
-              href="#contact"
-              aria-label="GitHub profile placeholder"
-              title="GitHub URL placeholder"
+              href={PROFILE.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Visit Grace Owuor on GitHub"
               className="w-10 h-10 rounded-full bg-[#F8F7FF] border border-[#E6E1F7] flex items-center justify-center text-[#5B5670] hover:text-[#6D28D9] hover:border-[#C4B5FD] transition-colors"
             >
               <Github className="w-4 h-4" aria-hidden="true" />
             </a>
             <a
-              href="#contact"
-              aria-label="LinkedIn profile placeholder"
-              title="LinkedIn URL placeholder"
+              href={PROFILE.linkedinUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Visit Grace Owuor on LinkedIn"
               className="w-10 h-10 rounded-full bg-[#F8F7FF] border border-[#E6E1F7] flex items-center justify-center text-[#5B5670] hover:text-[#6D28D9] hover:border-[#C4B5FD] transition-colors"
             >
               <Linkedin className="w-4 h-4" aria-hidden="true" />
