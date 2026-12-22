@@ -18,9 +18,9 @@
 :root {
   --ease-premium: cubic-bezier(0.22, 1, 0.36, 1);
   --shadow-card-rest:
-    0 1px 2px rgba(30, 27, 46, 0.03),
-    0 6px 16px -4px rgba(109, 40, 217, 0.06),
-    0 18px 36px -14px rgba(139, 92, 246, 0.09);
+    0 2px 4px rgba(30, 27, 46, 0.04),
+    0 8px 20px -5px rgba(109, 40, 217, 0.10),
+    0 20px 38px -14px rgba(139, 92, 246, 0.14);
   --shadow-card-hover:
     0 2px 6px rgba(30, 27, 46, 0.04),
     0 14px 28px -8px rgba(109, 40, 217, 0.12),
@@ -72,7 +72,7 @@
 @keyframes cardFilterEnter {
   from {
     opacity: 0;
-    transform: translate3d(0, 16px, 0) scale(0.988);
+    transform: translate3d(0, 44px, 0) scale(0.975);
   }
   to {
     opacity: 1;
@@ -162,10 +162,10 @@
 
 .reveal-section {
   opacity: 0;
-  transform: translate3d(0, 22px, 0);
+  transform: translate3d(0, 28px, 0);
   transition:
-    opacity 0.7s var(--ease-premium),
-    transform 0.7s var(--ease-premium);
+    opacity 0.78s var(--ease-premium),
+    transform 0.78s var(--ease-premium);
 }
 
 .reveal-section.is-visible {
@@ -175,31 +175,33 @@
 
 .reveal-card {
   opacity: 0;
-  transform: translate3d(0, 20px, 0);
+  transform: translate3d(0, 48px, 0) scale(0.985);
   transition:
-    opacity 0.62s var(--ease-premium),
-    transform 0.62s var(--ease-premium),
+    opacity 0.72s var(--ease-premium),
+    transform 0.72s var(--ease-premium),
     box-shadow 0.36s var(--ease-premium),
     border-color 0.36s var(--ease-premium);
-  transition-delay: calc(var(--stagger-index, 0) * 85ms);
+  transition-delay: calc(var(--stagger-index, 0) * 110ms);
+  will-change: opacity, transform;
 }
 
 .reveal-section.is-visible .reveal-card {
   opacity: 1;
-  transform: translate3d(0, 0, 0);
+  transform: translate3d(0, 0, 0) scale(1);
+  will-change: auto;
 }
 
 .reveal-card.reveal-card-from-left {
-  transform: translate3d(-18px, 12px, 0);
+  transform: translate3d(-44px, 32px, 0) scale(0.985);
 }
 
 .reveal-card.reveal-card-from-right {
-  transform: translate3d(18px, 12px, 0);
+  transform: translate3d(44px, 32px, 0) scale(0.985);
 }
 
 .reveal-section.is-visible .reveal-card.reveal-card-from-left,
 .reveal-section.is-visible .reveal-card.reveal-card-from-right {
-  transform: translate3d(0, 0, 0);
+  transform: translate3d(0, 0, 0) scale(1);
 }
 
 /* Allow hover lift transitions to feel instant after entrance */
@@ -210,8 +212,8 @@
 }
 
 .project-filter-enter {
-  animation: cardFilterEnter 0.48s var(--ease-premium) both;
-  animation-delay: calc(var(--stagger-index, 0) * 70ms);
+  animation: cardFilterEnter 0.68s var(--ease-premium) both;
+  animation-delay: calc(var(--stagger-index, 0) * 90ms);
 }
 
 /* ---------- Premium Card Surfaces & Layered Overlays ---------- */
@@ -437,6 +439,12 @@
   .portfolio-card-soft:hover {
     transform: translate3d(0, -4px, 0);
     box-shadow: var(--shadow-card-hover);
+  }
+
+  .reveal-section.is-visible .reveal-card.portfolio-card:hover,
+  .reveal-section.is-visible .reveal-card.portfolio-card-soft:hover,
+  .reveal-section.is-visible .reveal-card.elevated-media-frame:hover {
+    transform: translate3d(0, -5px, 0);
   }
 
   .portfolio-card-soft:hover::after {

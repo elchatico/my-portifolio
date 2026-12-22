@@ -36,9 +36,9 @@ export function HeroSection() {
             </p>
 
             <h1 className="animate-hero-delay-1 font-display font-bold text-[#1E1B2E] tracking-tight leading-[1.08] text-[clamp(2.25rem,4.4vw,3.85rem)] max-w-2xl">
-              Pursuing clinical medicine.{' '}
+              Clinical medicine student.{' '}
               <span className="bg-gradient-to-r from-[#7C3AED] to-[#A78BFA] bg-clip-text text-transparent">
-                Building healthier communities.
+                Turning health knowledge into practical community action.
               </span>
             </h1>
 

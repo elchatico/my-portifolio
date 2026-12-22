@@ -46,7 +46,7 @@ export function AboutSection() {
               About Me
             </p>
             <h2 className="font-display text-3xl md:text-4xl font-bold tracking-tight text-[#1E1B2E] leading-[1.15]">
-              Pursuing clinical medicine and bringing practical health education to communities.
+              Combining clinical training with practical community health education.
             </h2>
 
             <div className="mt-6 space-y-4 text-base leading-relaxed text-[#5B5670] max-w-[65ch]">

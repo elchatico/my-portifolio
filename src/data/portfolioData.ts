@@ -18,12 +18,11 @@ export interface ProjectItem {
   technologies: string[];
   liveUrl?: string;
   liveLabel?: string;
-  repoPlaceholder?: string;
 }
 
 export const PROFILE = {
   name: 'Grace Owuor',
-  headline: 'Pursuing clinical medicine. Building healthier communities.',
+  headline: 'Clinical medicine student. Turning health knowledge into practical community action.',
   tagline: 'Clinical Medicine Student. Community Health Advocate. Ready Hands Founder.',
   location: 'Kenya',
   email: 'owuorgrace015@gmail.com',
@@ -134,7 +133,7 @@ export const PROJECTS: ProjectItem[] = [
     category: 'Web Development',
     categoryLabel: 'Web Development · Personal Brand',
     status: 'In Development',
-    image: '/src/assets/images/project_portfolio_showcase_1797823109020.jpg',
+    image: '/src/assets/images/project_portfolio_showcase_1797823109020.png',
     imageAlt:
       'Minimalist flatlay of a laptop displaying violet web layout blocks alongside a wireframe notebook.',
     shortDescription:
@@ -244,20 +243,3 @@ export const EDUCATION_ITEMS = [
   },
 ];
 
-export const TESTIMONIAL_SLOTS = [
-  {
-    slot: 'Endorsement 01',
-    suggestedSource: 'Academic Mentor or Lecturer',
-    prompt: 'Space reserved for a verified recommendation from a KMTC instructor or academic supervisor.',
-  },
-  {
-    slot: 'Endorsement 02',
-    suggestedSource: 'Ready Hands Collaborator',
-    prompt: 'Space reserved for a genuine reflection from a team member or school outreach partner.',
-  },
-  {
-    slot: 'Endorsement 03',
-    suggestedSource: 'SaveLife Rescue Team Peer',
-    prompt: 'Space reserved for a verified endorsement highlighting leadership and teamwork in student activities.',
-  },
-];

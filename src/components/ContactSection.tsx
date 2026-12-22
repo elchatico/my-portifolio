@@ -61,6 +61,7 @@ export function ContactSection() {
     }
     setErrorMsg('');
     setSubmitted(true);
+    window.location.href = buildMailtoHref();
   };
 
   return (
@@ -179,7 +180,7 @@ export function ContactSection() {
                 Send a message
               </h3>
               <p className="text-sm text-[#5B5670] mb-6">
-                Draft your note below. Since this portfolio runs purely on the frontend, form submissions open as an email draft or connect to Formspree / Netlify Forms once published.
+                Draft your note below. Submitting the form opens a prepared email in your default email app.
               </p>
 
               <form onSubmit={handleSubmit} className="space-y-5" noValidate>
@@ -290,10 +291,10 @@ export function ContactSection() {
                   <Info className="w-5 h-5 text-[#7C3AED] shrink-0 mt-0.5" aria-hidden="true" />
                   <div className="space-y-2">
                     <p className="font-semibold text-[#1E1B2E]">
-                      Message ready — frontend-only form notice
+                      Message prepared
                     </p>
                     <p className="text-[#5B5670] leading-relaxed">
-                      This static portfolio does not send emails automatically yet. To receive direct submissions after publishing, connect the form to <strong>Formspree</strong>, <strong>Web3Forms</strong>, or add <code className="px-1.5 py-0.5 rounded bg-white border border-[#E6E1F7] text-xs text-[#6D28D9]">data-netlify=&quot;true&quot;</code> on Netlify.
+                      Your email app should open with the message details filled in. Review it, then send it to complete your inquiry.
                     </p>
                     <a
                       href={buildMailtoHref()}

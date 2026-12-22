@@ -184,11 +184,7 @@ export function ProjectDetailModal({ project, onClose }: ProjectDetailModalProps
                 <ExternalLink className="w-4 h-4" aria-hidden="true" />
               </a>
             ) : (
-              project.repoPlaceholder && (
-                <span className="text-xs font-medium text-[#5B5670]">
-                  {project.repoPlaceholder}
-                </span>
-              )
+              null
             )}
           </div>
         </div>

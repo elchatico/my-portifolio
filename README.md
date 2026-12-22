@@ -1,20 +1,28 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# Grace Owuor Portfolio
 
-# Run and deploy your AI Studio app
+Personal portfolio for Grace Owuor, a Kenya-based Clinical Medicine student and founder of Ready Hands Initiative.
 
-This contains everything you need to run your app locally.
+## Technology
 
-View your app in AI Studio: https://ai.studio/apps/13c66eb0-bbc9-4e0d-9780-040a9865d2d6
+- React
+- TypeScript
+- Vite
+- Tailwind CSS
+- Lucide React
 
-## Run Locally
+## Local development
 
-**Prerequisites:**  Node.js
+Prerequisites: Node.js
 
+```bash
+npm install
+npm run dev
+```
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+## Production build
+
+```bash
+npm run build
+```
+
+The CV download is sourced from `src/assets/documents/Grace_Owuor_CV.pdf`.
