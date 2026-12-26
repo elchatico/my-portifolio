@@ -81,6 +81,7 @@ export function ProjectsSection() {
     <section
       id="projects"
       ref={ref}
+      aria-labelledby="projects-heading"
       className={`py-20 md:py-28 bg-[#F8F7FF] border-y border-[#EDE9FE] reveal-section ${
         isVisible ? 'is-visible' : ''
       }`}
@@ -92,7 +93,7 @@ export function ProjectsSection() {
             <p className="text-sm font-semibold text-[#6D28D9] mb-3">
               Featured Projects
             </p>
-            <h2 className="font-display text-3xl md:text-4xl font-bold tracking-tight text-[#1E1B2E] leading-[1.15]">
+            <h2 id="projects-heading" className="font-display text-3xl md:text-4xl font-bold tracking-tight text-[#1E1B2E] leading-[1.15]">
               Clinical medicine and community health outreach, supported by digital projects.
             </h2>
           </div>
@@ -104,13 +105,37 @@ export function ProjectsSection() {
           >
             {FILTER_OPTIONS.map((category) => {
               const isActive = activeCategory === category;
+              const tabId = `project-tab-${category.toLowerCase().replaceAll(' ', '-')}`;
               return (
                 <button
                   key={category}
+                  id={tabId}
                   type="button"
                   role="tab"
                   aria-selected={isActive}
+                  aria-controls="project-results"
+                  tabIndex={isActive ? 0 : -1}
                   onClick={() => setActiveCategory(category)}
+                  onKeyDown={(event) => {
+                    if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+                    event.preventDefault();
+                    const currentIndex = FILTER_OPTIONS.indexOf(category);
+                    let nextIndex = currentIndex;
+                    if (event.key === 'ArrowLeft') {
+                      nextIndex = (currentIndex - 1 + FILTER_OPTIONS.length) % FILTER_OPTIONS.length;
+                    } else if (event.key === 'ArrowRight') {
+                      nextIndex = (currentIndex + 1) % FILTER_OPTIONS.length;
+                    } else if (event.key === 'Home') {
+                      nextIndex = 0;
+                    } else if (event.key === 'End') {
+                      nextIndex = FILTER_OPTIONS.length - 1;
+                    }
+                    const nextCategory = FILTER_OPTIONS[nextIndex];
+                    setActiveCategory(nextCategory);
+                    document.getElementById(
+                      `project-tab-${nextCategory.toLowerCase().replaceAll(' ', '-')}`
+                    )?.focus();
+                  }}
                   className={`px-3.5 py-2 text-xs sm:text-sm font-medium rounded-lg transition-all duration-200 whitespace-nowrap shrink-0 cursor-pointer ${
                     isActive
                       ? 'bg-white text-[#1E1B2E] shadow-sm shadow-[#8B5CF6]/10'
@@ -127,6 +152,10 @@ export function ProjectsSection() {
         {/* Dynamic project showcase grid */}
         <div
           key={activeCategory}
+          id="project-results"
+          role="tabpanel"
+          aria-labelledby={`project-tab-${activeCategory.toLowerCase().replaceAll(' ', '-')}`}
+          tabIndex={0}
           className="grid grid-cols-1 md:grid-cols-2 gap-8"
         >
           {filteredProjects.map((project, index) => (

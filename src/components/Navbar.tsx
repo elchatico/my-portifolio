@@ -12,6 +12,8 @@ const NAV_LINKS = [
 
 export function Navbar() {
   const headerRef = useRef<HTMLElement>(null);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const drawerRef = useRef<HTMLDivElement>(null);
   const lastScrollY = useRef(0);
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
@@ -67,11 +69,37 @@ export function Navbar() {
 
   useEffect(() => {
     if (!mobileOpen) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    drawerRef.current?.querySelector<HTMLElement>('a, button')?.focus();
+
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setMobileOpen(false);
+      if (e.key === 'Escape') {
+        setMobileOpen(false);
+        menuButtonRef.current?.focus();
+        return;
+      }
+      if (e.key === 'Tab' && drawerRef.current) {
+        const elements = Array.from(
+          drawerRef.current.querySelectorAll<HTMLElement>('a[href], button:not([disabled])')
+        );
+        if (elements.length === 0) return;
+        const first = elements[0];
+        const last = elements[elements.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
     };
     window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', onKey);
+    };
   }, [mobileOpen]);
 
   return (
@@ -131,6 +159,7 @@ export function Navbar() {
           </a>
 
           <button
+            ref={menuButtonRef}
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-expanded={mobileOpen}
@@ -147,6 +176,7 @@ export function Navbar() {
       {mobileOpen && (
         <div
           id="mobile-nav-drawer"
+          ref={drawerRef}
           className="md:hidden bg-white border-t border-[#E6E1F7] shadow-lg shadow-[#1E1B2E]/5"
         >
           <nav

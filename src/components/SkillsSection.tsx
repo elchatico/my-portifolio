@@ -14,6 +14,8 @@ function SkillIcon({ type }: { type: SkillGroup['iconKey'] }) {
       return <Compass className={iconClass} aria-hidden="true" />;
     case 'heart':
       return <HeartHandshake className={iconClass} aria-hidden="true" />;
+    default:
+      return <Wrench className={iconClass} aria-hidden="true" />;
   }
 }
 
@@ -24,6 +26,7 @@ export function SkillsSection() {
     <section
       id="skills"
       ref={ref}
+      aria-labelledby="skills-heading"
       className={`py-20 md:py-28 bg-white reveal-section ${isVisible ? 'is-visible' : ''}`}
     >
       <div className="max-w-6xl mx-auto px-5 sm:px-8">
@@ -31,7 +34,7 @@ export function SkillsSection() {
           <p className="text-sm font-semibold text-[#6D28D9] mb-3">
             Skills &amp; Technologies
           </p>
-          <h2 className="font-display text-3xl md:text-4xl font-bold tracking-tight text-[#1E1B2E] leading-[1.15]">
+          <h2 id="skills-heading" className="font-display text-3xl md:text-4xl font-bold tracking-tight text-[#1E1B2E] leading-[1.15]">
             Clinical medicine and community health outreach, supported by practical digital skills.
           </h2>
           <p className="mt-4 text-base text-[#5B5670] leading-relaxed">

@@ -132,7 +132,7 @@ export const PROJECTS: ProjectItem[] = [
     title: 'Personal Developer Portfolio',
     category: 'Web Development',
     categoryLabel: 'Web Development · Personal Brand',
-    status: 'In Development',
+    status: 'Published',
     image: '/src/assets/images/project_portfolio_showcase_1797823109020.png',
     imageAlt:
       'Minimalist flatlay of a laptop displaying violet web layout blocks alongside a wireframe notebook.',
@@ -147,7 +147,7 @@ export const PROJECTS: ProjectItem[] = [
       'Prepared the codebase for GitHub version control and Netlify deployment.',
     ],
     result:
-      'Currently in development — actively being refined with real photography, project write-ups, and CV integration.',
+      'A responsive, publicly accessible portfolio combining technical projects, clinical studies, community leadership, and downloadable CV integration.',
     technologies: ['HTML', 'CSS', 'JavaScript', 'Visual Studio Code', 'GitHub', 'Netlify'],
   },
 ];

@@ -1,4 +1,4 @@
-import { FormEvent, useState, type CSSProperties } from 'react';
+import { FormEvent, useEffect, useRef, useState, type CSSProperties } from 'react';
 import {
   Check,
   Copy,
@@ -25,6 +25,7 @@ export function ContactSection() {
   const [copied, setCopied] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
+  const copyResetTimer = useRef<number | null>(null);
   const [form, setForm] = useState<FormState>({
     fullName: '',
     email: '',
@@ -32,11 +33,20 @@ export function ContactSection() {
     message: '',
   });
 
+  useEffect(() => () => {
+    if (copyResetTimer.current !== null) {
+      window.clearTimeout(copyResetTimer.current);
+    }
+  }, []);
+
   const handleCopyEmail = async () => {
     try {
       await navigator.clipboard.writeText(PROFILE.email);
       setCopied(true);
-      setTimeout(() => setCopied(false), 2500);
+      if (copyResetTimer.current !== null) {
+        window.clearTimeout(copyResetTimer.current);
+      }
+      copyResetTimer.current = window.setTimeout(() => setCopied(false), 2500);
     } catch {
       setCopied(false);
     }
@@ -59,9 +69,20 @@ export function ContactSection() {
       setSubmitted(false);
       return;
     }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) {
+      setErrorMsg('Please enter a valid email address.');
+      setSubmitted(false);
+      return;
+    }
     setErrorMsg('');
     setSubmitted(true);
     window.location.href = buildMailtoHref();
+  };
+
+  const updateForm = (field: keyof FormState, value: string) => {
+    setForm((current) => ({ ...current, [field]: value }));
+    setSubmitted(false);
+    if (errorMsg) setErrorMsg('');
   };
 
   return (
@@ -197,7 +218,8 @@ export function ContactSection() {
                       type="text"
                       required
                       value={form.fullName}
-                      onChange={(e) => setForm({ ...form, fullName: e.target.value })}
+                      onChange={(e) => updateForm('fullName', e.target.value)}
+                      aria-invalid={Boolean(errorMsg && !form.fullName.trim())}
                       placeholder="Your full name"
                       className="w-full px-4 py-3 rounded-xl bg-[#F8F7FF] border border-[#E6E1F7] text-sm text-[#1E1B2E] placeholder:text-[#8E89A3] focus:bg-white focus:border-[#7C3AED] focus:outline-none transition-colors"
                     />
@@ -215,7 +237,9 @@ export function ContactSection() {
                       type="email"
                       required
                       value={form.email}
-                      onChange={(e) => setForm({ ...form, email: e.target.value })}
+                      onChange={(e) => updateForm('email', e.target.value)}
+                      aria-invalid={Boolean(errorMsg && (!form.email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())))}
+                      aria-describedby={errorMsg ? 'contact-form-error' : undefined}
                       placeholder="you@example.com"
                       className="w-full px-4 py-3 rounded-xl bg-[#F8F7FF] border border-[#E6E1F7] text-sm text-[#1E1B2E] placeholder:text-[#8E89A3] focus:bg-white focus:border-[#7C3AED] focus:outline-none transition-colors"
                     />
@@ -233,7 +257,7 @@ export function ContactSection() {
                     id="contact-subject"
                     type="text"
                     value={form.subject}
-                    onChange={(e) => setForm({ ...form, subject: e.target.value })}
+                    onChange={(e) => updateForm('subject', e.target.value)}
                     placeholder="Collaboration, project inquiry, or speaking invitation"
                     className="w-full px-4 py-3 rounded-xl bg-[#F8F7FF] border border-[#E6E1F7] text-sm text-[#1E1B2E] placeholder:text-[#8E89A3] focus:bg-white focus:border-[#7C3AED] focus:outline-none transition-colors"
                   />
@@ -251,14 +275,16 @@ export function ContactSection() {
                     rows={5}
                     required
                     value={form.message}
-                    onChange={(e) => setForm({ ...form, message: e.target.value })}
+                    onChange={(e) => updateForm('message', e.target.value)}
+                    aria-invalid={Boolean(errorMsg && !form.message.trim())}
+                    aria-describedby={errorMsg ? 'contact-form-error' : undefined}
                     placeholder="Share a little about your project or idea..."
                     className="w-full px-4 py-3 rounded-xl bg-[#F8F7FF] border border-[#E6E1F7] text-sm text-[#1E1B2E] placeholder:text-[#8E89A3] focus:bg-white focus:border-[#7C3AED] focus:outline-none transition-colors resize-y"
                   />
                 </div>
 
                 {errorMsg && (
-                  <p role="alert" className="text-sm font-medium text-[#B91C1C]">
+                  <p id="contact-form-error" role="alert" className="text-sm font-medium text-[#B91C1C]">
                     {errorMsg}
                   </p>
                 )}
