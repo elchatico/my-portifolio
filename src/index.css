@@ -69,6 +69,26 @@
   }
 }
 
+@keyframes heroGradientDrift {
+  0%, 100% {
+    transform: translate3d(-3%, -2%, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(3%, 2%, 0) scale(1.04);
+  }
+}
+
+@keyframes heroWordReveal {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
 @keyframes cardFilterEnter {
   from {
     opacity: 0;
@@ -120,6 +140,55 @@
 }
 
 /* ---------- Hero & Ambient Utilities ---------- */
+
+.hero-gradient-wash {
+  background:
+    radial-gradient(circle at 78% 28%, rgba(221, 214, 254, 0.42), transparent 28%),
+    radial-gradient(circle at 18% 72%, rgba(237, 233, 254, 0.48), transparent 24%);
+  opacity: 0.72;
+  transform-origin: center;
+  will-change: transform, opacity;
+}
+
+.hero-animated .hero-gradient-wash {
+  animation: heroGradientDrift 14s var(--ease-premium) infinite alternate;
+}
+
+.hero-animated .hero-word {
+  display: inline-block;
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  animation: heroWordReveal 0.62s var(--ease-premium) both;
+  animation-delay: calc(0.12s + var(--word-index, 0) * 55ms);
+}
+
+.hero-animated .hero-tagline {
+  opacity: 0;
+  animation: heroFadeUp 0.72s var(--ease-premium) 0.06s both;
+}
+
+.hero-animated .hero-intro {
+  opacity: 0;
+  animation: heroFadeUp 0.72s var(--ease-premium) 0.82s both;
+}
+
+.hero-animated .hero-primary-actions,
+.hero-animated .hero-social-links,
+.hero-animated .hero-photo-reveal {
+  opacity: 0;
+}
+
+.hero-animated .hero-primary-actions {
+  animation: heroFadeUp 0.72s var(--ease-premium) 0.98s both;
+}
+
+.hero-animated .hero-social-links {
+  animation: heroFadeUp 0.72s var(--ease-premium) 1.12s both;
+}
+
+.hero-animated .hero-photo-reveal {
+  animation: heroFadeUp 0.82s var(--ease-premium) 0.92s both;
+}
 
 .animate-hero-fade {
   animation: heroFadeUp 0.72s var(--ease-premium) both;
@@ -520,6 +589,18 @@
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .hero-gradient-wash,
+  .hero-word,
+  .hero-tagline,
+  .hero-intro,
+  .hero-primary-actions,
+  .hero-social-links,
+  .hero-photo-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
   }
 
   .animate-hero-fade,

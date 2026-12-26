@@ -1,4 +1,5 @@
 import { ArrowRight, Github, Linkedin, Mail, MessageCircle } from 'lucide-react';
+import { useEffect, useRef, type CSSProperties } from 'react';
 import { PROFILE } from '../data/portfolioData';
 import { SafeImage } from './SafeImage';
 
@@ -12,11 +13,34 @@ const MARQUEE_PHRASES = [
 ];
 
 export function HeroSection() {
+  const sectionRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return;
+
+    const frame = window.requestAnimationFrame(() => {
+      section.classList.add('hero-animated');
+    });
+
+    return () => window.cancelAnimationFrame(frame);
+  }, []);
+
+  const headlineWords = [
+    ...'Clinical medicine student.'.split(' '),
+    ...'Turning health knowledge into practical community action.'.split(' '),
+  ];
+
   return (
     <section
+      ref={sectionRef}
       id="top"
       className="relative overflow-hidden bg-gradient-to-b from-white via-[#F8F7FF] to-white"
     >
+      <div
+        aria-hidden="true"
+        className="hero-gradient-wash pointer-events-none absolute inset-0"
+      />
       {/* Floating soft lavender decorative shapes (compositor-only transforms) */}
       <div
         aria-hidden="true"
@@ -31,23 +55,37 @@ export function HeroSection() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
           {/* Left column: Typographic hero */}
           <div className="lg:col-span-7 flex flex-col justify-center">
-            <p className="animate-hero-fade text-sm font-medium text-[#6D28D9] tracking-wide mb-4">
+            <p className="hero-tagline animate-hero-fade text-sm font-medium text-[#6D28D9] tracking-wide mb-4">
               {PROFILE.tagline}
             </p>
 
-            <h1 className="animate-hero-delay-1 font-display font-bold text-[#1E1B2E] tracking-tight leading-[1.08] text-[clamp(2.25rem,4.4vw,3.85rem)] max-w-2xl">
-              Clinical medicine student.{' '}
-              <span className="bg-gradient-to-r from-[#7C3AED] to-[#A78BFA] bg-clip-text text-transparent">
-                Turning health knowledge into practical community action.
+            <h1
+              className="hero-headline font-display font-bold text-[#1E1B2E] tracking-tight leading-[1.08] text-[clamp(2.25rem,4.4vw,3.85rem)] max-w-2xl"
+              aria-label="Clinical medicine student. Turning health knowledge into practical community action."
+            >
+              <span aria-hidden="true">
+                {headlineWords.map((word, index) => (
+                  <span
+                    className={`hero-word ${
+                      index >= 3
+                        ? 'text-[#7C3AED]'
+                        : ''
+                    }`}
+                    style={{ '--word-index': index } as CSSProperties}
+                    key={`${word}-${index}`}
+                  >
+                    {word}{' '}
+                  </span>
+                ))}
               </span>
             </h1>
 
-            <p className="animate-hero-delay-2 mt-6 text-base md:text-lg leading-relaxed text-[#5B5670] max-w-xl">
+            <p className="hero-intro animate-hero-delay-2 mt-6 text-base md:text-lg leading-relaxed text-[#5B5670] max-w-xl">
               {PROFILE.heroIntro}
             </p>
 
             {/* Primary & Secondary CTAs */}
-            <div className="animate-hero-delay-3 mt-8 flex flex-wrap items-center gap-4">
+            <div className="hero-primary-actions animate-hero-delay-3 mt-8 flex flex-wrap items-center gap-4">
               <a
                 href="#projects"
                 className="group inline-flex items-center gap-2 px-6 py-3.5 rounded-full text-sm font-semibold text-white btn-primary whitespace-nowrap shrink-0"
@@ -67,7 +105,7 @@ export function HeroSection() {
             </div>
 
             {/* Social media & direct links */}
-            <div className="animate-hero-delay-3 mt-8 pt-6 border-t border-[#EDE9FE] flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-[#5B5670]">
+            <div className="hero-social-links animate-hero-delay-3 mt-8 pt-6 border-t border-[#EDE9FE] flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-[#5B5670]">
               <a
                 href={`mailto:${PROFILE.email}`}
                 className="inline-flex items-center gap-2 hover:text-[#6D28D9] transition-colors whitespace-nowrap"
@@ -106,7 +144,7 @@ export function HeroSection() {
           </div>
 
           {/* Right column: Editorial portrait */}
-          <div className="lg:col-span-5 animate-hero-delay-2 flex">
+          <div className="hero-photo-reveal lg:col-span-5 animate-hero-delay-2 flex">
             <div className="group relative w-full rounded-3xl overflow-hidden elevated-media-frame p-2.5 sm:p-3">
               <div className="relative w-full h-full min-h-[380px] lg:min-h-[480px] aspect-[3/4] lg:aspect-auto rounded-2xl overflow-hidden bg-[#F5F3FF]">
                 <SafeImage
